@@ -21,12 +21,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computePubStats } from './lib/pub-stats.mjs';
+import { cvBlocks, cvHash } from './lib/cv-blocks.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const json = f => JSON.parse(read(path.join('data', f)));
 
-const home = read('index.html'), acad = read('academics.html'), contact = read('contact.html');
+const home = read('index.html'), acad = read('academics.html'), contact = read('contact.html'), cvPage = read('cv.html');
 const full = read('llms-full.txt'), llms = read('llms.txt'), mainJS = read('js/main.js');
 
 const text = html => String(html)
@@ -117,7 +118,7 @@ const htmlLabel = s => s.replace(/&/g, '&amp;');
 for (const s of sections) {
   expect(full.includes(`## ${s.label}`), 'llms-full.txt', `no "## ${s.label}" heading`);
   expect(llms.includes(`[${s.label}](`) && llms.includes(`#${s.id})`), 'llms.txt', `section "${s.label}" (#${s.id}) not listed under that name`);
-  for (const [file, html] of [['index.html', home], ['academics.html', acad], ['contact.html', contact]]) {
+  for (const [file, html] of [['index.html', home], ['academics.html', acad], ['cv.html', cvPage], ['contact.html', contact]]) {
     const guide = (html.match(/<nav aria-label="Site navigation \(text-only fallback\)">([\s\S]*?)<\/nav>/) || [])[1] || '';
     expect(guide.includes(`#${s.id}">${htmlLabel(s.label)}</a>`), `${file} (Site guide)`, `section "${s.label}" not listed under that name`);
   }
@@ -165,17 +166,32 @@ if (person) {
 // ---- 6. sitemap.xml: every URL with a last-modified date ------------------------
 const sitemap = read('sitemap.xml');
 const todayUTC = new Date().toISOString().slice(0, 10);
-for (const u of ['', 'academics.html', 'contact.html', 'llms.txt', 'llms-full.txt']) {
+for (const u of ['', 'academics.html', 'cv.html', 'contact.html', 'llms.txt', 'llms-full.txt']) {
   const m = sitemap.match(new RegExp(`<loc>https://korbean-0311\\.github\\.io/${u.replace(/\./g, '\\.')}</loc><lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod>`));
   expect(m, 'sitemap.xml', `no <lastmod> for /${u}`);
   if (m) expect(m[1] <= todayUTC, 'sitemap.xml', `lastmod ${m[1]} for /${u} is in the future`);
 }
 
 // ---- 7. Each page names its one address (canonical) ---------------------------------
-for (const [file, html, url] of [['index.html', home, 'https://korbean-0311.github.io/'], ['academics.html', acad, 'https://korbean-0311.github.io/academics.html'], ['contact.html', contact, 'https://korbean-0311.github.io/contact.html']]) {
+for (const [file, html, url] of [['index.html', home, 'https://korbean-0311.github.io/'], ['academics.html', acad, 'https://korbean-0311.github.io/academics.html'], ['cv.html', cvPage, 'https://korbean-0311.github.io/cv.html'], ['contact.html', contact, 'https://korbean-0311.github.io/contact.html']]) {
   expect(html.includes(`<link rel="canonical" href="${url}" />`), file, `no canonical link to ${url}`);
   expect(sitemap.includes(`<loc>${url}</loc>`), 'sitemap.xml', `canonical ${url} is not in the sitemap`);
 }
+
+// ---- 8. The CV page and its PDF ------------------------------------------------------
+// The PDF is compiled on the owner's PC (scripts/build-cv.mjs; the CV source is
+// private), so CI cannot rebuild it. A PDF older than the data — e.g. after the
+// weekly paper sync — is reported as a warning, not a failure.
+const warnings = [];
+if (fs.existsSync(path.join(ROOT, 'assets', 'cv.json'))) {
+  const cvMeta = JSON.parse(read('assets/cv.json'));
+  expect(fs.existsSync(path.join(ROOT, cvMeta.pdf)), 'assets/cv.json', `${cvMeta.pdf} is missing`);
+  expect(cvPage.includes(`<time datetime="${cvMeta.updated.replace(/\./g, '-')}">${cvMeta.updated}</time>`), 'cv.html', `does not show the CV date ${cvMeta.updated}`);
+  expect(llms.includes(`updated ${cvMeta.updated}`), 'llms.txt', 'does not give the CV date');
+  const now = cvHash(cvBlocks({ publications: json('publications.json'), awards: json('awards.json'), others: json('others.json') }));
+  if (now !== cvMeta.dataHash) warnings.push(`The CV PDF (updated ${cvMeta.updated}) is older than the data: run node scripts/build-cv.mjs on the PC that has the CV source.`);
+}
+for (const w of warnings) console.warn('  ! ' + w);
 
 // ---- report --------------------------------------------------------------------
 if (problems.length) {

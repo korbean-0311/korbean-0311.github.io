@@ -4,7 +4,7 @@
 
 Site: https://korbean-0311.github.io/
 
-Pages: Home (https://korbean-0311.github.io/) · Academics — one long page with Education, Publications, Awards & Honors, Research, Academic Service, Selected Coursework (https://korbean-0311.github.io/academics.html) · Contact (https://korbean-0311.github.io/contact.html)
+Pages: Home (https://korbean-0311.github.io/) · Academics — one long page with Education, Publications, Awards & Honors, Research, Academic Service, Selected Coursework (https://korbean-0311.github.io/academics.html) · CV (https://korbean-0311.github.io/cv.html; PDF, updated 2026.12.19: https://korbean-0311.github.io/assets/Young-Seok_Lee_CV.pdf) · Contact (https://korbean-0311.github.io/contact.html)
 
 ## About me
 
@@ -119,27 +119,7 @@ I have collaborated with industry partners including Samsung Electronics on RF W
       doi={10.1109/TMTT.2026.3714844}}
     ```
 
-- **[5] Wideband Dual-Polarized Endfire Slotted Horn Antenna With Tightly Coupled Dipole and Monopole Probe Arrays**
-  - Authors: S. Kim, Y.-S. Lee, and S. Nam*
-  - Venue: IEEE Transactions on Antennas and Propagation (TAP)
-  - Details: vol. 73, no. 11, pp. 8528–8535, Nov. 2025
-  - DOI: https://doi.org/10.1109/TAP.2025.3592276
-  - Keywords: 5G millimeter-wave (mmWave), Dual-polarized antenna, Endfire array antenna, Horn antenna, Tightly coupled dipole array (TCDA), Tightly coupled monopole probe array (TCMPA), Wideband antenna
-  - Abstract: We present a novel wideband dual-polarized endfire array antenna for 5G millimeter-wave (mmWave) applications. The design combines a tightly coupled dipole array (TCDA) for horizontal polarization and a tightly coupled monopole probe array (TCMPA) with a slotted metal horn for vertical polarization to achieve wideband operation. The slotted metal horn enhances the radiation and impedance matching of the TCMPA and enables both polarizations to operate in the same aperture. Both the TCMPA and TCDA operate at 23.8–42.3 GHz (< −10 dB for broadside radiation, fractional bandwidth = 56%), covering the n258, n257, n261, and n260 bands in frequency range 2 (FR 2) specified by 3GPP. This wideband operation is enabled by the proposed polarization-selective reflectors that optimize the performance of both the TCMPA and TCDA. Under same-phase excitation, simulated array gains of the vertical and horizontal polarizations are 4–8 and 4.4–8.2 dBi, respectively; when scanning up to 45° from the array axis they degrade to 4.6–7.2 and 4.6–5.6 dBi. Experimental results for matching bandwidth, realized array gain, and radiation pattern are in good agreement with simulation.
-  - BibTeX:
-    ```bibtex
-    @ARTICLE{11104955,
-      author={Kim, Seongjung and Lee, Young-Seok and Nam, Sangwook},
-      journal={IEEE Transactions on Antennas and Propagation},
-      title={Wideband Dual-Polarized Endfire Slotted Horn Antenna With Tightly Coupled Dipole and Monopole Probe Arrays},
-      year={2025},
-      volume={73},
-      number={11},
-      pages={8528-8535},
-      doi={10.1109/TAP.2025.3592276}}
-    ```
-
-- **[4] A Topology-Based Array Compensation Empowered by Equivalent Current Modeling of TM₁₀ Patch Antennas for Cross-Polarization Reduction**
+- **[5] A Topology-Based Array Compensation Empowered by Equivalent Current Modeling of TM₁₀ Patch Antennas for Cross-Polarization Reduction**
   - Authors: T. Yoon, U. Park, M. Kim, S. Lee, Y.-S. Lee, S. Nam, and J. Oh*
   - Venue: IEEE Open Journal of Antennas and Propagation (OJAP)
   - Details: vol. 6, no. 6, pp. 1696–1707, Dec. 2025
@@ -157,6 +137,26 @@ I have collaborated with industry partners including Samsung Electronics on RF W
       number={6},
       pages={1696-1707},
       doi={10.1109/OJAP.2025.3592198}}
+    ```
+
+- **[4] Wideband Dual-Polarized Endfire Slotted Horn Antenna With Tightly Coupled Dipole and Monopole Probe Arrays**
+  - Authors: S. Kim, Y.-S. Lee, and S. Nam*
+  - Venue: IEEE Transactions on Antennas and Propagation (TAP)
+  - Details: vol. 73, no. 11, pp. 8528–8535, Nov. 2025
+  - DOI: https://doi.org/10.1109/TAP.2025.3592276
+  - Keywords: 5G millimeter-wave (mmWave), Dual-polarized antenna, Endfire array antenna, Horn antenna, Tightly coupled dipole array (TCDA), Tightly coupled monopole probe array (TCMPA), Wideband antenna
+  - Abstract: We present a novel wideband dual-polarized endfire array antenna for 5G millimeter-wave (mmWave) applications. The design combines a tightly coupled dipole array (TCDA) for horizontal polarization and a tightly coupled monopole probe array (TCMPA) with a slotted metal horn for vertical polarization to achieve wideband operation. The slotted metal horn enhances the radiation and impedance matching of the TCMPA and enables both polarizations to operate in the same aperture. Both the TCMPA and TCDA operate at 23.8–42.3 GHz (< −10 dB for broadside radiation, fractional bandwidth = 56%), covering the n258, n257, n261, and n260 bands in frequency range 2 (FR 2) specified by 3GPP. This wideband operation is enabled by the proposed polarization-selective reflectors that optimize the performance of both the TCMPA and TCDA. Under same-phase excitation, simulated array gains of the vertical and horizontal polarizations are 4–8 and 4.4–8.2 dBi, respectively; when scanning up to 45° from the array axis they degrade to 4.6–7.2 and 4.6–5.6 dBi. Experimental results for matching bandwidth, realized array gain, and radiation pattern are in good agreement with simulation.
+  - BibTeX:
+    ```bibtex
+    @ARTICLE{11104955,
+      author={Kim, Seongjung and Lee, Young-Seok and Nam, Sangwook},
+      journal={IEEE Transactions on Antennas and Propagation},
+      title={Wideband Dual-Polarized Endfire Slotted Horn Antenna With Tightly Coupled Dipole and Monopole Probe Arrays},
+      year={2025},
+      volume={73},
+      number={11},
+      pages={8528-8535},
+      doi={10.1109/TAP.2025.3592276}}
     ```
 
 - **[3] Transmission-Conversion Efficiency Maximization Technique for MIMO Wireless Power Transfer Systems in ISAC Applications**
@@ -202,7 +202,7 @@ I have collaborated with industry partners including Samsung Electronics on RF W
     ```
 
 - **[1] Efficiency Bound Estimation for a Practical Microwave and mmWave Wireless Power Transfer System Design**
-  - Authors: H. Y. Kim, Y.-S. Lee, and S. Nam*
+  - Authors: H.-Y. Kim, Y.-S. Lee, and S. Nam*
   - Venue: Journal of Electromagnetic Engineering and Science (JEES)
   - Details: vol. 23, no. 1, pp. 69–74, Jan. 2023
   - DOI: https://doi.org/10.26866/jees.2023.1.r.146
@@ -223,6 +223,13 @@ I have collaborated with industry partners including Samsung Electronics on RF W
     ```
 
 ### International Conferences
+
+- **[9] Minimizing and Placing Receive Chains for Near-Field Array Channel Reconstruction Under Prescribed Phase and Magnitude Tolerances**
+  - Authors: Y.-S. Lee, T. Yoon, S. Nam, and J. Oh
+  - Venue: 2027 IEEE MTT-S Radio Frequency Systems and Applications Symposium (IMS RFSA 2027)
+  - Details: San Antonio, TX, USA, May 23–28, 2027
+  - Tags: 1st Author
+  - Notes: Accepted
 
 - **[8] DC-to-DC Efficiency Maximization in Wireless Power Transfer with PA and Rectifier Nonlinearities via Semidefinite Relaxation**
   - Authors: Y.-S. Lee, T. Yoon, S. Nam, and J. Oh
@@ -250,7 +257,7 @@ I have collaborated with industry partners including Samsung Electronics on RF W
   - Details: Jeju, Republic of Korea, Dec. 2–5, 2025
   - DOI: https://doi.org/10.1109/APMC65046.2025.11378159
   - Tags: 1st Author
-  - Notes: Invited Paper
+  - Notes: Invited Paper for Prof. Sangwook Nam, presented by Young-Seok Lee
   - Keywords: Wireless power transfer (WPT), Array calibration, Time reversal (TR), Pilot signal detection, Retrodirective array, Continuous wave (CW), Look-up table (LUT)
   - Abstract: This paper presents a continuous-wave (CW) wireless power transfer (WPT) transmitter system capable of detecting pilot signals via a novel hardware calibration method, validated by a time reversal (TR) algorithm. The proposed transmitter architecture integrates a frequency-offset-based pilot signal detection scheme and compensates for all path-dependent distortions through a one-time calibration process. A look-up table (LUT) generated from simulation-derived ideal values enables accurate estimation of the pilot signal's magnitude and phase at the transmitter array (TXA). The system is implemented with a 16×16 TXA and a 5×5 receiver array (RXA), operating at 5.64 GHz with a 7 kHz pilot offset. Calibration and TR focusing performance are validated through experiments comparing measured and simulated results, providing a scalable and practical method for efficient WPT calibration in pilot-signal-based TR systems.
   - BibTeX:
@@ -400,7 +407,7 @@ I have collaborated with industry partners including Samsung Electronics on RF W
   - Tags: 1st Author
 
 - **[1] Multi-Receiver Charging Algorithm in Microwave Wireless Power Transfer**
-  - Authors: H. Y. Kim, Y.-S. Lee, and S. Nam
+  - Authors: H.-Y. Kim, Y.-S. Lee, and S. Nam
   - Venue: 2021 KIEES Autumn Conf.
   - Details: Nov. 2021
 
@@ -428,7 +435,7 @@ I have collaborated with industry partners including Samsung Electronics on RF W
 
 - Best Paper Award (IEEE MTT-S Seoul Chapter Award) — 2026 KIEES Winter Conference, Feb. 2026  [Co-author]
 
-- Best Paper Award (1st Place) — 2025 KIEES Winter Conference, Feb. 2025  [1st Author]
+- Best Paper Award (Grand Prize (1st Place)) — 2025 KIEES Winter Conference, Feb. 2025  [1st Author]
 
 ### Conference Grants & Travel
 
@@ -448,11 +455,11 @@ I have collaborated with industry partners including Samsung Electronics on RF W
 
 ### Invited Papers
 
-- Invited Paper — 2025 Asia-Pacific Microwave Conference (APMC 2025), Dec. 2025  [1st Author]
+- Invited Paper Presentation — 2025 Asia-Pacific Microwave Conference (APMC 2025), Dec. 2025  [1st Author]
 
 ### Student Paper Competitions
 
-- Bronze Prize — ​2024 IEEE Seoul Section Student Paper Contest, Dec. 2024  [Co-author]
+- Bronze Prize — 2024 IEEE Seoul Section Student Paper Contest, Dec. 2024  [Co-author]
 
 - Excellence Award — KCA 23rd Student Paper Competition in Propagation, Nov. 2024  [Co-author]
 
@@ -513,7 +520,7 @@ Profiles linked from the figure:
 
 #### Large-Area Wireless Power Transfer System for Power Gateway Application
 - Organization: Samsung Electronics A-Lab
-- Period: 2023.09 — 2024.02
+- Period: 2023.03 — 2024.03
 - Keywords: RF-Wireless Power Transfer, Large Array Calibration, Beam Collection Efficiency, Near-Field Focusing, High-Power Scalable Array
 - Summary:
   - Scaled up the LUT-based calibration and LCSPD architecture to a 1024-element (32×32) transmitter and 256-element (16×16) receiver array operating at 5.64 GHz for power gateway applications.
@@ -521,7 +528,7 @@ Profiles linked from the figure:
 
 #### High-Efficiency BCE 2D Array RF System Based on Time Reversal
 - Organization: Samsung Electronics A-Lab
-- Period: 2023.03 — 2023.08
+- Period: 2023.03 — 2023.11
 - Keywords: RF-Wireless Power Transfer, Array Calibration, Beam Collection Efficiency, Near-Field Focusing, Scalable Array Design
 - Summary:
   - Proposed an LUT-based calibration and complexity reduction method for a scalable 256-element transmitter array in RF wireless power transfer systems, enabling accurate beam collection efficiency (BCE) estimation using only a single input connection and a fixed reference antenna.
@@ -537,7 +544,7 @@ Profiles linked from the figure:
 
 #### Wireless Power Transfer System Design
 - Organization: Samsung Research (SR)
-- Period: 2021.08 — 2022.07
+- Period: 2021.09 — 2022.08
 - Keywords: RF-Wireless Power Transfer, Feedback-Based Phase Optimization, Array antenna, mmWave antenna, RF System, Link-budget
 - Summary:
   - Design and fabrication of mmWave large array transmitter antenna (@24 GHz, 32×32).
@@ -547,14 +554,14 @@ Profiles linked from the figure:
 
 #### AEL (Advisor: Sangwook Nam) , Seoul National University (Seoul, Republic of Korea) (2021.01 — 2021.08)
 - Studied radio-wave engineering, antennas, and radar systems
-- 36 W DC–DC SMPS PCB design and artwork
-- Trained in circuit design tools (Cadence OrCAD)
+- 36 W DC–DC SMPS PCB design and artwork for a radar system
+- Trained in RF design tools (Cadence OrCAD, ADS, CST Studio)
 
 #### AISL (Advisor: Chulwoo Kim) , Korea University (Seoul, Republic of Korea) (2020.03 — 2020.06)
 - Designed a basic VCO and PLL
 - Trained in circuit design tools (Cadence Virtuoso)
 
-#### BASIC Lab. (Advisor: Hyungmin Lee) , Korea University (Seoul, Republic of Korea) (2019.12 — 2020.02)
+#### BASIC Lab. (Advisor: Hyung-Min Lee) , Korea University (Seoul, Republic of Korea) (2019.12 — 2020.02)
 - Designed a two-stage amplifier; trained in circuit design tools (Cadence Virtuoso)
 
 ## Academic Service

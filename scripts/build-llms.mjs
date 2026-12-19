@@ -30,7 +30,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computePubStats } from './lib/pub-stats.mjs';
 import { execFileSync } from 'node:child_process';
-import { readSiteMap, PAGES, SITE, RESEARCH_KEYWORDS, countWord, htmlText } from './lib/site-map.mjs';
+import { readSiteMap, PAGES, page, SITE, RESEARCH_KEYWORDS, countWord, htmlText } from './lib/site-map.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -84,14 +84,14 @@ function pageProse(map) {
     if (!rows[k]) throw new Error(`build-llms: contact row "${k}" not found in contact.html`);
   }
 
-  return { name, roleLines, subtitle: `${roleLines.join(', ')} (${place})`, links, aboutHeading, bioLines, sections, contact: rows };
+  return { cv: map.cv, name, roleLines, subtitle: `${roleLines.join(', ')} (${place})`, links, aboutHeading, bioLines, sections, contact: rows };
 }
 
 // -- llms.txt: the short index --------------------------------------------
 // Every name and description here comes from the pages, the data or the
 // site map, so it says what the pages say without anyone keeping it in step.
 function buildLlmsTxt(prose, map, edu) {
-  const [home, acad, contact] = PAGES;
+  const home = page('index.html'), acad = page('academics.html'), cv = page('cv.html'), contact = page('contact.html');
   const n = countWord(map.sections.length);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   // The current degree's advisors (education.json lists the newest first).
@@ -120,6 +120,7 @@ function buildLlmsTxt(prose, map, edu) {
     `- [${home.name}](${home.url}): ${cap(map.home.blurb)}`,
     `- [${acad.name}](${acad.url}): One long page with ${n} sections —`,
     ...map.sections.map(s => `  - [${s.label}](${acad.url}#${s.id}): ${cap(s.blurb)}`),
+    `- [${cv.name}](${cv.url}): ${map.cv ? `The full curriculum vitae as a PDF, updated ${map.cv.updated}: ${map.cv.url}` : 'The curriculum vitae (PDF)'}`,
     `- [${contact.name}](${contact.url}): ${cap(map.contact.blurb)}`,
     '',
   ];
@@ -219,7 +220,7 @@ function buildHeader(prose) {
   parts.push(`# ${prose.name}\n`);
   parts.push(`> ${prose.subtitle}\n`);
   parts.push(`Site: https://korbean-0311.github.io/\n`);
-  parts.push(`Pages: Home (https://korbean-0311.github.io/) · Academics — one long page with ${prose.sections.join(', ')} (https://korbean-0311.github.io/academics.html) · Contact (https://korbean-0311.github.io/contact.html)\n`);
+  parts.push(`Pages: Home (https://korbean-0311.github.io/) · Academics — one long page with ${prose.sections.join(', ')} (https://korbean-0311.github.io/academics.html) · CV (https://korbean-0311.github.io/cv.html${prose.cv ? `; PDF, updated ${prose.cv.updated}: ${prose.cv.url}` : ''}) · Contact (https://korbean-0311.github.io/contact.html)\n`);
   parts.push(`## ${prose.aboutHeading}\n`);
   for (const line of prose.bioLines) parts.push(line);
   parts.push('');
@@ -493,7 +494,7 @@ function buildContact(prose) {
   const c = prose.contact;
   const link = label => (prose.links.find(l => l.label === label) || {}).url;
   return [
-    `## ${PAGES[2].name}`,
+    `## ${page('contact.html').name}`,
     '',
     `- ORCID: ${link('ORCID')}`,
     `- Google Scholar: ${link('Google Scholar')}`,
@@ -528,6 +529,7 @@ function lastModified(file) {
 function buildSitemap() {
   const urls = [
     ...PAGES.map(p => [p.url, p.file]),
+    ...(fs.existsSync(path.join(ROOT, 'assets', 'Young-Seok_Lee_CV.pdf')) ? [[SITE + 'assets/Young-Seok_Lee_CV.pdf', 'assets/Young-Seok_Lee_CV.pdf']] : []),
     [SITE + 'llms.txt', 'llms.txt'],
     [SITE + 'llms-full.txt', 'llms-full.txt'],
   ];

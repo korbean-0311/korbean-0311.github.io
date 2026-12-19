@@ -6,7 +6,7 @@
   'use strict';
 
   /* ---------- Site map ----------
-     Three top-level pages. "Academics" is one long page whose sections are
+     Four top-level pages. "Academics" is one long page whose sections are
      exposed as anchor links in the desktop dropdown and the sidebar index. The
      mobile panel lists only the three pages — on phones the sticky pill row
      under the top bar already carries the sections. NAV_SECTIONS is rewritten
@@ -199,6 +199,7 @@
             ${DROPDOWN_LINKS}
             </div>
           </div>
+          <a href="cv.html">CV</a>
           <a href="contact.html">Contact</a>
         </div>
         <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle theme">
@@ -234,7 +235,8 @@
       <ul class="menu-list">
         <li><a href="index.html"><span class="menu-num">01</span><span>Home</span><svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-menu-arrow"/></svg></a></li>
         <li><a href="${ACADEMICS_PAGE}"><span class="menu-num">02</span><span>${ACADEMICS_LABEL}</span><svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-menu-arrow"/></svg></a></li>
-        <li><a href="contact.html"><span class="menu-num">03</span><span>Contact</span><svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-menu-arrow"/></svg></a></li>
+        <li><a href="cv.html"><span class="menu-num">03</span><span>CV</span><svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-menu-arrow"/></svg></a></li>
+        <li><a href="contact.html"><span class="menu-num">04</span><span>Contact</span><svg class="menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-menu-arrow"/></svg></a></li>
       </ul>
       <div class="menu-panel__footer">© 2020–${new Date().getFullYear()} Young-Seok Lee</div>
     </aside>

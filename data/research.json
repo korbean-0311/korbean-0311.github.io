@@ -40,7 +40,7 @@
           "code": "P4",
           "org": "Samsung Electronics A-Lab",
           "title": "Large-Area Wireless Power Transfer System for Power Gateway Application",
-          "period": "2023.09 — 2024.02",
+          "period": "2023.03 — 2024.03",
           "keywords": [
             "RF-Wireless Power Transfer",
             "Large Array Calibration",
@@ -58,7 +58,7 @@
           "code": "P3",
           "org": "Samsung Electronics A-Lab",
           "title": "High-Efficiency BCE 2D Array RF System Based on Time Reversal",
-          "period": "2023.03 — 2023.08",
+          "period": "2023.03 — 2023.11",
           "keywords": [
             "RF-Wireless Power Transfer",
             "Array Calibration",
@@ -94,7 +94,7 @@
           "code": "P1",
           "org": "Samsung Research (SR)",
           "title": "Wireless Power Transfer System Design",
-          "period": "2021.08 — 2022.07",
+          "period": "2021.09 — 2022.08",
           "keywords": [
             "RF-Wireless Power Transfer",
             "Feedback-Based Phase Optimization",
@@ -122,8 +122,8 @@
           "period": "2021.01 — 2021.08",
           "items": [
             "Studied radio-wave engineering, antennas, and radar systems",
-            "36 W DC–DC SMPS PCB design and artwork",
-            "Trained in circuit design tools (Cadence OrCAD)"
+            "36 W DC–DC SMPS PCB design and artwork for a radar system",
+            "Trained in RF design tools (Cadence OrCAD, ADS, CST Studio)"
           ],
           "logo": "assets/logos/snu.png",
           "location": "Seoul, Republic of Korea"
@@ -142,7 +142,7 @@
         },
         {
           "lab": "BASIC Lab.",
-          "advisor": "Hyungmin Lee",
+          "advisor": "Hyung-Min Lee",
           "institution": "Korea University",
           "period": "2019.12 — 2020.02",
           "items": [

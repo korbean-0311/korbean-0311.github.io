@@ -37,8 +37,19 @@ export const RESEARCH_KEYWORDS = [
 export const PAGES = [
   { file: 'index.html', name: 'Home', url: SITE },
   { file: 'academics.html', name: 'Academics', url: SITE + 'academics.html' },
+  { file: 'cv.html', name: 'CV', url: SITE + 'cv.html' },
   { file: 'contact.html', name: 'Contact', url: SITE + 'contact.html' },
 ];
+
+export const page = file => PAGES.find(p => p.file === file);
+
+// The CV PDF as scripts/build-cv.mjs last published it (null before the first).
+export function readCV(root) {
+  const f = path.join(root, 'assets', 'cv.json');
+  if (!fs.existsSync(f)) return null;
+  const meta = JSON.parse(fs.readFileSync(f, 'utf8'));
+  return { ...meta, url: SITE + meta.pdf };
+}
 
 export function htmlText(html) {
   return String(html)
@@ -192,6 +203,7 @@ export function readSiteMap(root) {
 
   return {
     title,
+    cv: readCV(root),
     sections,
     home: { blurb: listText(homeParts), headings: homeHeadings },
     contact: { blurb: listText(contactRows) },

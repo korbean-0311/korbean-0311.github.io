@@ -10,7 +10,8 @@
           "date": "Jul. 2026",
           "tags": [
             "1st Author"
-          ]
+          ],
+          "amount": "$800 USD"
         },
         {
           "venue": "2024 International Symposium on Antennas and Propagation (ISAP 2024)",
@@ -33,16 +34,18 @@
           "date": "Feb. 2026",
           "tags": [
             "Co-author"
-          ]
+          ],
+          "role": "Second author"
         },
         {
           "venue": "2025 KIEES Winter Conference",
           "title": "Best Paper Award",
-          "highlight": "1st Place",
+          "highlight": "Grand Prize (1st Place)",
           "date": "Feb. 2025",
           "tags": [
             "1st Author"
-          ]
+          ],
+          "amount": "₩1M KRW"
         }
       ]
     },
@@ -56,7 +59,8 @@
           "date": "Jul. 2026",
           "tags": [
             "1st Author"
-          ]
+          ],
+          "amount": "$1,000 USD"
         },
         {
           "venue": "IEEE Wireless Power Technology Conference and Expo (WPTCE 2025)",
@@ -65,7 +69,8 @@
           "date": "Jun. 2025",
           "tags": [
             "1st Author"
-          ]
+          ],
+          "amount": "$450 USD"
         },
         {
           "venue": "IEEE Wireless Power Technology Conference and Expo (WPTCE 2024)",
@@ -74,7 +79,8 @@
           "date": "May 2024",
           "tags": [
             "1st Author"
-          ]
+          ],
+          "amount": "¥100k JPY"
         }
       ]
     },
@@ -105,7 +111,7 @@
       "items": [
         {
           "venue": "2025 Asia-Pacific Microwave Conference (APMC 2025)",
-          "title": "Invited Paper",
+          "title": "Invited Paper Presentation",
           "highlight": "",
           "date": "Dec. 2025",
           "tags": [
@@ -118,13 +124,14 @@
       "category": "Student Paper Competitions",
       "items": [
         {
-          "venue": "​2024 IEEE Seoul Section Student Paper Contest",
+          "venue": "2024 IEEE Seoul Section Student Paper Contest",
           "title": "Bronze Prize",
           "highlight": "",
           "date": "Dec. 2024",
           "tags": [
             "Co-author"
-          ]
+          ],
+          "role": "Second author"
         },
         {
           "venue": "KCA 23rd Student Paper Competition in Propagation",
@@ -133,7 +140,8 @@
           "date": "Nov. 2024",
           "tags": [
             "Co-author"
-          ]
+          ],
+          "role": "Second author"
         },
         {
           "venue": "KIEES 9th Electromagnetic Measurement Paper Competition",

@@ -27,7 +27,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { computePubStats, isSelectedJournal } from './lib/pub-stats.mjs';
-import { readSiteMap, PAGES, SITE, RESEARCH_KEYWORDS, countWord, escHTML } from './lib/site-map.mjs';
+import { readSiteMap, readCV, PAGES, page, SITE, RESEARCH_KEYWORDS, countWord, escHTML } from './lib/site-map.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -948,7 +948,7 @@ const NOSCRIPT_END = '<!-- NOSCRIPT:END -->';
 function buildSiteGuide(map, file) {
   const n = countWord(map.sections.length);
   const here = f => (f === file ? ' (you are here)' : '');
-  const [home, acad, contact] = PAGES;
+  const home = page('index.html'), acad = page('academics.html'), cv = page('cv.html'), contact = page('contact.html');
   const href = id => (file === acad.file ? '' : acad.file) + '#' + id;
   const items = map.sections.map(s =>
     `            <li><a href="${href(s.id)}">${s.labelHTML}</a> — ${escHTML(s.blurb)}</li>`
@@ -962,6 +962,7 @@ function buildSiteGuide(map, file) {
 ${items}
           </ul>
         </li>
+        <li><a href="${cv.file}">${cv.name}</a> — ${map.cv ? `the full curriculum vitae as a PDF (updated ${escHTML(map.cv.updated)}): <a href="${escHTML(map.cv.pdf)}">${escHTML(map.cv.pdf.split('/').pop())}</a>` : 'the curriculum vitae (PDF)'}${here(cv.file)}</li>
         <li><a href="${contact.file}">${contact.name}</a> — ${escHTML(map.contact.blurb)}${here(contact.file)}</li>
       </ul>
       <p>Complete content of every section in a single file: <a href="/llms-full.txt">/llms-full.txt</a> (short index: <a href="/llms.txt">/llms.txt</a>)</p>
@@ -1021,8 +1022,34 @@ function writeNavSections(map) {
 // -- Injection ------------------------------------------------------------
 // Static-first pages: render the real (visible) content straight into the page.
 // Each entry maps a file to the regions it fills.
+// -- CV page ------------------------------------------------------------------
+// The PDF that scripts/build-cv.mjs compiles from the owner's private CV
+// source; the date and size come from what it recorded (assets/cv.json). The
+// file name never changes, so the link carries ?v=<content hash> for caches.
+function renderCV() {
+  const cv = readCV(ROOT);
+  if (!cv) return '      <p class="loading">The CV will appear here once it is published.</p>';
+  const file = path.join(ROOT, cv.pdf);
+  const bytes = fs.readFileSync(file);
+  const href = `${cv.pdf}?v=${crypto.createHash('sha1').update(bytes).digest('hex').slice(0, 8)}`;
+  const iso = cv.updated.replace(/\./g, '-');
+  return `      <div class="cv-bar">
+        <p class="cv-bar__meta">Updated <time datetime="${iso}">${esc(cv.updated)}</time> · PDF, ${Math.round(bytes.length / 1024)} KB</p>
+        <div class="cv-bar__actions">
+          <a class="cv-btn cv-btn--primary" href="${href}" download="Young-Seok_Lee_CV.pdf">Download PDF</a>
+          <a class="cv-btn" href="${href}" target="_blank" rel="noopener">Open in new tab</a>
+        </div>
+      </div>
+      <div class="cv-viewer">
+        <object data="${href}#navpanes=0&amp;view=FitH" type="application/pdf" aria-label="Curriculum vitae of Young-Seok Lee (PDF)">
+          <p class="cv-viewer__fallback">This browser cannot show the PDF here. <a href="${href}" target="_blank" rel="noopener">Open the CV (PDF)</a></p>
+        </object>
+      </div>`;
+}
+
 const STATIC_PAGES = {
   'index.html': [['news', renderNews], ['press', renderPress]],
+  'cv.html': [['cv', renderCV]],
   'academics.html': [
     ['education', renderEducationTimeline],
     ['genealogy', renderGenealogy],
@@ -1090,7 +1117,7 @@ function main() {
   //    additionally gets the "On this page" section index), and cache-busting
   //    stamps on the stylesheet / scripts.
   {
-    const pages = [['index.html', {}], ['academics.html', { withIndex: true, sections: map.sections }], ['contact.html', {}]];
+    const pages = [['index.html', {}], ['academics.html', { withIndex: true, sections: map.sections }], ['cv.html', {}], ['contact.html', {}]];
     for (const [file, opts] of pages) {
       const filePath = path.join(ROOT, file);
       let html = fs.readFileSync(filePath, 'utf8');
