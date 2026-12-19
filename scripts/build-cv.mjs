@@ -11,8 +11,9 @@
  *
  * Steps:
  *   1. rewrite the marked blocks;
- *   2. if that changed anything, set the header's "Updated: YYYY.MM.DD" to
- *      today — the date follows the CV's content, not the build;
+ *   2. if the CV changed — a data block, or the template since the last
+ *      build — set the header's "Updated: YYYY.MM.DD" to today: the date
+ *      follows the CV's content, not the build;
  *   3. compile with pdflatex (TeX Live on this PC; the source's timestamps
  *      are pinned to the Updated date, so an unchanged CV gives the same PDF);
  *   4. copy the PDF to assets/Young-Seok_Lee_CV.pdf and record the data
@@ -27,6 +28,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { cvBlocks, cvHash } from './lib/cv-blocks.mjs';
@@ -62,8 +64,13 @@ if (missing.length) throw new Error(`build-cv: no % <data:…> markers in rezume
 // 2) the Updated date follows the content
 const dateRe = /Updated: (\d{4})\.(\d{2})\.(\d{2})/;
 if (!dateRe.test(src)) throw new Error('build-cv: no "Updated: YYYY.MM.DD" in the header');
+// Any change counts: a rewritten data block, or an edit to the template
+// itself (by the owner or by hand) since the last build, which cv.json
+// remembers as a fingerprint of the source without its date.
 const strip = s => s.replace(/\r\n/g, '\n').replace(dateRe, 'Updated: _');
-const contentChanged = strip(src) !== strip(before);
+const sourceHash = crypto.createHash('sha1').update(strip(src)).digest('hex').slice(0, 12);
+const lastMeta = fs.existsSync(META_OUT) ? JSON.parse(fs.readFileSync(META_OUT, 'utf8')) : {};
+const contentChanged = strip(src) !== strip(before) || (lastMeta.sourceHash && lastMeta.sourceHash !== sourceHash);
 if (contentChanged) {
   const d = new Date();
   const today = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
@@ -73,7 +80,7 @@ const after = eol === '\r\n' ? src.replace(/\n/g, '\r\n') : src;
 if (after !== before) fs.writeFileSync(SRC, after, 'utf8');
 const [, y, mo, da] = src.match(dateRe);
 const updated = `${y}.${mo}.${da}`;
-console.log(contentChanged ? `rezume.tex: data blocks changed — Updated: ${updated}` : `rezume.tex: in step with the data (Updated: ${updated})`);
+console.log(contentChanged ? `rezume.tex: changed — Updated: ${updated}` : `rezume.tex: unchanged (Updated: ${updated})`);
 
 // 3) compile, timestamps pinned to the Updated date
 fs.mkdirSync(BUILD, { recursive: true });
@@ -92,6 +99,6 @@ try {
 const pdf = fs.readFileSync(path.join(BUILD, 'rezume.pdf'));
 const old = fs.existsSync(PDF_OUT) ? fs.readFileSync(PDF_OUT) : null;
 if (!old || !old.equals(pdf)) fs.writeFileSync(PDF_OUT, pdf);
-const meta = JSON.stringify({ updated, dataHash: cvHash(blocks), pdf: 'assets/Young-Seok_Lee_CV.pdf' }, null, 2) + '\n';
+const meta = JSON.stringify({ updated, dataHash: cvHash(blocks), sourceHash, pdf: 'assets/Young-Seok_Lee_CV.pdf' }, null, 2) + '\n';
 if (!fs.existsSync(META_OUT) || fs.readFileSync(META_OUT, 'utf8') !== meta) fs.writeFileSync(META_OUT, meta);
 console.log(`CV PDF: ${path.relative(ROOT, PDF_OUT)} (${(pdf.length / 1024).toFixed(0)} KB${old && old.equals(pdf) ? ', unchanged' : ''})`);
