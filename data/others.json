@@ -51,17 +51,20 @@
           "name": "Electromagnetic Wave Engineering"
         },
         {
+          "name": "Advanced Electromagnetics I"
+        },
+        {
           "name": "RF System Design"
         },
         {
-          "name": "Advanced Electromagnetics I"
+          "name": "Introduction to AI"
+        },
+        {
+          "name": "Machine Learning & Deep Learning"
         },
         {
           "name": "Deep Learning",
           "note": "NVIDIA DLI Course"
-        },
-        {
-          "name": "Machine Learning & Deep Learning"
         },
         {
           "name": "Digital Signal Processing"
@@ -71,6 +74,9 @@
         },
         {
           "name": "Estimation Theory"
+        },
+        {
+          "name": "Advanced Electricity Market Theory"
         }
       ]
     },
@@ -78,19 +84,28 @@
       "school": "Undergraduate",
       "courses": [
         {
-          "name": "Probability & Random Process"
+          "name": "Probability and Random Process"
         },
         {
           "name": "Electromagnetics"
         },
         {
-          "name": "Electromagnetic Field"
+          "name": "Electromagnetic Fields"
         },
         {
-          "name": "Analog / Digital Communication Theory"
+          "name": "Signal and Systems"
+        },
+        {
+          "name": "Data Structure & Algorithms"
         },
         {
           "name": "Digital Signal Processing"
+        },
+        {
+          "name": "Analog Communication Theory"
+        },
+        {
+          "name": "Digital Communication Theory"
         },
         {
           "name": "Wireless Networks"

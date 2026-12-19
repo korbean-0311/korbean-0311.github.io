@@ -10,7 +10,7 @@
  *
  * Decided with the site owner, 2026-12-19: publications (journals,
  * international and domestic conferences), awards (five groups),
- * scholarships, reviewer activities, patents and teaching come from the site
+ * scholarships, reviewer activities, patents, teaching and coursework come from the site
  * data; prize amounts and author roles are kept in the data but shown only in
  * the CV; "Republic of Korea"; corresponding (*) and co-first (=) marks as on
  * the site.
@@ -119,6 +119,11 @@ export function cvBlocks(data) {
     // Wrapped in a label-less list: the template's bare \resumeItem here was a
     // "Lonely \item" error that Overleaf only got past in nonstop mode.
     patents: ['\\resumeHeadingListStart{}', ...(pubs.patents || []).map(patentItem), '\\resumeHeadingListEnd{}'].join('\n'),
+    // Inside the template's three columns: undergraduate courses first, then
+    // graduate ones marked " *" (the template's legend says so).
+    coursework: ['Undergraduate', 'Graduate'].flatMap(school =>
+      ((data.others.coursework || []).find(g => g.school === school)?.courses || []).map(c =>
+        `    \\item ${tex(c.name)}${c.note ? ` (${tex(c.note)})` : ''}${school === 'Graduate' ? ' *' : ''}`)).join('\n'),
     teaching: (data.others.ta || []).map(t =>
       `    \\resumeItem{${tex(t.term)}, \\textit{${tex(t.course)},} ${tex(t.institution || 'Seoul National Univ.')} (${tex(t.code)})}`).join('\n'),
   };

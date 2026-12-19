@@ -582,20 +582,25 @@ Profiles linked from the figure:
 
 **Graduate:**
 - Electromagnetic Wave Engineering
-- RF System Design
 - Advanced Electromagnetics I
-- Deep Learning _(NVIDIA DLI Course)_
+- RF System Design
+- Introduction to AI
 - Machine Learning & Deep Learning
+- Deep Learning _(NVIDIA DLI Course)_
 - Digital Signal Processing
 - Electro-optics
 - Estimation Theory
+- Advanced Electricity Market Theory
 
 **Undergraduate:**
-- Probability & Random Process
+- Probability and Random Process
 - Electromagnetics
-- Electromagnetic Field
-- Analog / Digital Communication Theory
+- Electromagnetic Fields
+- Signal and Systems
+- Data Structure & Algorithms
 - Digital Signal Processing
+- Analog Communication Theory
+- Digital Communication Theory
 - Wireless Networks
 
 ## Contact
