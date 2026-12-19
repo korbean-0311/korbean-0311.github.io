@@ -1,7 +1,7 @@
 # Young-Seok Lee — Portfolio
 
 > Ph.D. Candidate, Dept. of ECE, Seoul National University, co-advised by Prof. Sangwook Nam and Prof. Jungsuek Oh.
-> Research areas: Wireless Power Transfer (WPT), RF Beamforming, Near-Field Beam Focusing, Target Detection, Indoor Localization, Space Solar Power.
+> Research areas: RF Near-Field Beam Focusing, Optics-Based RF Lensing, 6G Communications, Wireless Power Transfer (WPT), Space-Based Solar Power (SBSP), Antenna Array Calibration.
 > Lab: [Wave Fusion Lab.](http://wfl.snu.ac.kr)
 
 The full machine-readable content — About me, Recent News, Press, Education, Publications, Awards & Honors, Research, Academic Service, Selected Coursework, Contact, with BibTeX for every paper — is available as a single markdown file:

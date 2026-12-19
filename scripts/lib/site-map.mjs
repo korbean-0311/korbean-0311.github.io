@@ -25,12 +25,12 @@ export const SITE = 'https://korbean-0311.github.io/';
 // engines: llms.txt, llms-full.txt and the Person structured data of the home
 // page (knowsAbout). Edit them here only.
 export const RESEARCH_KEYWORDS = [
+  'RF Near-Field Beam Focusing',
+  'Optics-Based RF Lensing',
+  '6G Communications',
   'Wireless Power Transfer (WPT)',
-  'RF Beamforming',
-  'Near-Field Beam Focusing',
-  'Target Detection',
-  'Indoor Localization',
-  'Space Solar Power',
+  'Space-Based Solar Power (SBSP)',
+  'Antenna Array Calibration',
 ];
 
 // The three pages, in menu order. `file` is also the link target.
