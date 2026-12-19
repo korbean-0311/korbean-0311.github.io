@@ -17,6 +17,7 @@
  */
 
 import crypto from 'node:crypto';
+import { RESEARCH_KEYWORDS } from './site-map.mjs';
 
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 
@@ -119,6 +120,8 @@ export function cvBlocks(data) {
     // Wrapped in a label-less list: the template's bare \resumeItem here was a
     // "Lonely \item" error that Overleaf only got past in nonstop mode.
     patents: ['\\resumeHeadingListStart{}', ...(pubs.patents || []).map(patentItem), '\\resumeHeadingListEnd{}'].join('\n'),
+    // About me: the same research interests as the home page and the AI docs.
+    'research-interests': `     - Research interests: \\textit{${tex(RESEARCH_KEYWORDS.slice(0, -1).join(', '))}, and ${tex(RESEARCH_KEYWORDS[RESEARCH_KEYWORDS.length - 1])}.}`,
     // Inside the template's three columns: undergraduate courses first, then
     // graduate ones marked " *" (the template's legend says so).
     coursework: ['Undergraduate', 'Graduate'].flatMap(school =>
