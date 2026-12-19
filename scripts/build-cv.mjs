@@ -4,8 +4,10 @@
  * with the site, and publishes the PDF the CV page shows.
  *
  * The CV source is private: ../cv/rezume.tex, next to this repository and
- * never committed (it is the owner's own document; the phone number was
- * dropped from it on 2026-12-19). Between `% <data:KEY>` and `% </data:KEY>`
+ * never committed here (it is the owner's own document, with unpublished
+ * drafts commented out; the phone number was dropped on 2026-12-19). Since
+ * 2026-12-19 it is the only master (Overleaf is retired), and ../cv is its
+ * own git repository, backed up to the private GitHub repo yslee_cv. Between `% <data:KEY>` and `% </data:KEY>`
  * comment lines it holds lists that scripts/lib/cv-blocks.mjs writes from
  * data/*.json; everything else in it is the owner's and is left alone.
  *
@@ -20,7 +22,8 @@
  *      fingerprint in assets/cv.json (check-ai-sync.mjs warns when the data
  *      has moved on since — e.g. after the weekly paper sync, which runs on
  *      GitHub where the private source is not).
- * The owner copies ../cv/rezume.tex into Overleaf when they like.
+ *   5. back the source up: commit any change in ../cv and push it to
+ *      yslee_cv (a failed push only warns; the next build retries).
  *
  * Run:  node scripts/build-cv.mjs   (after build-prerender / build-llms)
  * Without ../cv/rezume.tex (as in CI) it says so and exits 0.
@@ -102,3 +105,25 @@ if (!old || !old.equals(pdf)) fs.writeFileSync(PDF_OUT, pdf);
 const meta = JSON.stringify({ updated, dataHash: cvHash(blocks), sourceHash, pdf: 'assets/Young-Seok_Lee_CV.pdf' }, null, 2) + '\n';
 if (!fs.existsSync(META_OUT) || fs.readFileSync(META_OUT, 'utf8') !== meta) fs.writeFileSync(META_OUT, meta);
 console.log(`CV PDF: ${path.relative(ROOT, PDF_OUT)} (${(pdf.length / 1024).toFixed(0)} KB${old && old.equals(pdf) ? ', unchanged' : ''})`);
+
+// 5) back up the private source (../cv is its own repo → private GitHub repo yslee_cv)
+const git = (...args) => execFileSync('git', ['-C', CV_DIR, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+if (fs.existsSync(path.join(CV_DIR, '.git'))) {
+  try {
+    if (git('status', '--porcelain')) {
+      git('add', '-A');
+      git('commit', '-q', '-m', `CV: Updated ${updated}`);
+      console.log(`CV source: committed (${git('rev-parse', '--short', 'HEAD')})`);
+    }
+    if (git('rev-list', '--count', '@{u}..HEAD') !== '0') {
+      git('push', '-q');
+      console.log('CV source: pushed to the private backup');
+    } else {
+      console.log('CV source: backup up to date');
+    }
+  } catch (e) {
+    console.warn(`⚠ CV source backup failed (will retry next build): ${String(e.stderr || e.message).trim().split('\n')[0]}`);
+  }
+} else {
+  console.warn('⚠ ../cv is not a git repository — the CV source is not backed up');
+}
