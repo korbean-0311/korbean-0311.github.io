@@ -231,6 +231,11 @@
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => selectTab(btn.dataset.tab));
     });
+    // academics.html?tab=international_conferences#publications opens on that tab
+    // (the home page's highlights link this way). Before the glider is made, so it
+    // starts in place instead of sliding there.
+    const wanted = new URLSearchParams(location.search).get('tab');
+    if (Array.from(document.querySelectorAll('.tab-btn')).some(b => b.dataset.tab === wanted)) selectTab(wanted);
     tabGlider = makeGlider(tabBar, '.tab-btn', 'tab-bar__indicator');
     document.querySelectorAll('.pub-group--journals').forEach(initJournalFilter);
   });

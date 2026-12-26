@@ -29,6 +29,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computePubStats } from './lib/pub-stats.mjs';
+import { computeHighlights } from './lib/highlights.mjs';
 import { execFileSync } from 'node:child_process';
 import { readSiteMap, PAGES, page, SITE, RESEARCH_KEYWORDS, countWord, htmlText } from './lib/site-map.mjs';
 
@@ -241,6 +242,11 @@ function newsKind(n) {
   if (/accepted|published|journal|paper/.test(t)) return 'paper';
   if (/project|joined/.test(t)) return 'project';
   return 'news';
+}
+
+// The key figures in the home page's grid.
+function buildHighlights(pubs, awards) {
+  return ['## Highlights\n', ...computeHighlights(pubs, awards).map(h => `- ${h.label}: ${h.value} (${h.note}${h.extra})`), ''].join('\n');
 }
 
 function buildNews(newsData, T) {
@@ -559,6 +565,7 @@ function main() {
 
   const sections = [
     buildHeader(prose),
+    buildHighlights(pubs, awards),
     buildNews(news, map.title),
     buildPress(press, map.title),
     buildPublications(pubs, map.title),

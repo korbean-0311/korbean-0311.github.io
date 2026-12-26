@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computePubStats } from './lib/pub-stats.mjs';
+import { computeHighlights } from './lib/highlights.mjs';
 import { cvBlocks, cvHash } from './lib/cv-blocks.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -85,6 +86,10 @@ for (const p of papers) {
   if (p.doi) expect(full.includes(p.doi.replace(/^https?:\/\/doi\.org\//, '')), 'llms-full.txt', `DOI missing for "${p.title.slice(0, 40)}"`);
 }
 for (const p of pubs.patents || []) expect(full.includes(p.title), 'llms-full.txt', `patent missing: "${p.title.slice(0, 60)}"`);
+for (const h of computeHighlights(pubs, json('awards.json'))) {
+  expect(full.includes(`- ${h.label}: ${h.value} (`), 'llms-full.txt', `highlight differs: ${h.label} ${h.value}`);
+  expect(home.includes(`<span class="highlight__value">${h.value}</span>`), 'index.html', `highlight differs: ${h.label} ${h.value}`);
+}
 for (const n of json('news.json').news || []) expect(full.includes(n.date), 'llms-full.txt', `news item missing: ${n.date}`);
 if (fs.existsSync(path.join(ROOT, 'data', 'press.json'))) {
   for (const p of json('press.json').press || []) expect(full.includes(p.title), 'llms-full.txt', `press item missing: "${p.title.slice(0, 50)}"`);

@@ -45,7 +45,8 @@
           "tags": [
             "1st Author"
           ],
-          "amount": "₩1M KRW"
+          "amount": "₩1M KRW",
+          "amount_usd": 694
         }
       ]
     },
@@ -80,7 +81,8 @@
           "tags": [
             "1st Author"
           ],
-          "amount": "¥100k JPY"
+          "amount": "¥100k JPY",
+          "amount_usd": 637
         }
       ]
     },

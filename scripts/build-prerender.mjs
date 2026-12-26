@@ -27,6 +27,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { computePubStats, isSelectedJournal } from './lib/pub-stats.mjs';
+import { computeHighlights } from './lib/highlights.mjs';
 import { readSiteMap, readCV, PAGES, page, SITE, RESEARCH_KEYWORDS, countWord, escHTML } from './lib/site-map.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1026,6 +1027,19 @@ function writeNavSections(map) {
 // The PDF that scripts/build-cv.mjs compiles from the owner's private CV
 // source; the date and size come from what it recorded (assets/cv.json). The
 // file name never changes, so the link carries ?v=<content hash> for caches.
+// Home: the key figures. Each card is a link to the Academics section it counts.
+function renderHighlights() {
+  const cards = computeHighlights(readJSON('publications.json'), readJSON('awards.json')).map(h => `          <li><a class="highlight" href="${esc(h.href)}">
+            <span class="highlight__value">${esc(h.value)}</span>
+            <span class="highlight__label">${esc(h.label)}</span>
+            <span class="highlight__note">${esc(h.note)}${h.extra ? `<span class="highlight__extra">${esc(h.extra)}</span>` : ''}</span>
+            <span class="highlight__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a></li>`).join('\n');
+  return `        <ul class="highlights">
+${cards}
+        </ul>`;
+}
+
 function renderCV() {
   const cv = readCV(ROOT);
   if (!cv) return '      <p class="loading">The CV will appear here once it is published.</p>';
@@ -1048,7 +1062,7 @@ function renderCV() {
 }
 
 const STATIC_PAGES = {
-  'index.html': [['news', renderNews], ['press', renderPress]],
+  'index.html': [['highlights', renderHighlights], ['news', renderNews], ['press', renderPress]],
   'cv.html': [['cv', renderCV]],
   'academics.html': [
     ['education', renderEducationTimeline],
