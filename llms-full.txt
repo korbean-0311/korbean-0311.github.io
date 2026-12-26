@@ -60,7 +60,7 @@ My research interests span RF and electromagnetic systems, with current topics i
 - **[8] Virtual-Beacon Depth Refocusing for Improved Received-Power Uniformity in Near-Field Time-Reversal Wireless Power Transfer**
   - Authors: Y.-S. Lee(=), S. Kim(=), T. Yoon, S. Nam*, and J. Oh*
   - Venue: IEEE Antennas and Wireless Propagation Letters (AWPL)
-  - Details: Early Access, 2026
+  - Details: vol. 25, no. 12, pp. 5427–5431, Dec. 2026
   - DOI: https://doi.org/10.1109/LAWP.2026.3743501
   - Tags: 1st Author
   - Keywords: Beam-focusing, Near field, Time reversal
@@ -72,9 +72,9 @@ My research interests span RF and electromagnetic systems, with current topics i
       journal={IEEE Antennas and Wireless Propagation Letters},
       title={Virtual-Beacon Depth Refocusing for Improved Received-Power Uniformity in Near-Field Time-Reversal Wireless Power Transfer},
       year={2026},
-      volume={},
-      number={},
-      pages={1-5},
+      volume={25},
+      number={12},
+      pages={5427-5431},
       doi={10.1109/LAWP.2026.3743501}}
     ```
 

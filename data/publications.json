@@ -7,7 +7,7 @@
         "authors": "Y.-S. Lee(=), S. Kim(=), T. Yoon, S. Nam*, and J. Oh*",
         "title": "Virtual-Beacon Depth Refocusing for Improved Received-Power Uniformity in Near-Field Time-Reversal Wireless Power Transfer",
         "venue": "IEEE Antennas and Wireless Propagation Letters (AWPL)",
-        "details": "Early Access, 2026",
+        "details": "vol. 25, no. 12, pp. 5427–5431, Dec. 2026",
         "highlight_author": "Y.-S. Lee",
         "tags": [
           "1st Author"
@@ -15,7 +15,7 @@
         "notes": [],
         "doi": "https://doi.org/10.1109/LAWP.2026.3743501",
         "pdf": "pdfs/lee2026-awpl-virtual-beacon-depth-refocusing.pdf",
-        "bibtex": "@ARTICLE{11737514,\n  author={Lee, Young-Seok and Kim, Sihyun and Yoon, Taeyeong and Nam, Sangwook and Oh, Jungsuek},\n  journal={IEEE Antennas and Wireless Propagation Letters},\n  title={Virtual-Beacon Depth Refocusing for Improved Received-Power Uniformity in Near-Field Time-Reversal Wireless Power Transfer},\n  year={2026},\n  volume={},\n  number={},\n  pages={1-5},\n  doi={10.1109/LAWP.2026.3743501}}",
+        "bibtex": "@ARTICLE{11737514,\n  author={Lee, Young-Seok and Kim, Sihyun and Yoon, Taeyeong and Nam, Sangwook and Oh, Jungsuek},\n  journal={IEEE Antennas and Wireless Propagation Letters},\n  title={Virtual-Beacon Depth Refocusing for Improved Received-Power Uniformity in Near-Field Time-Reversal Wireless Power Transfer},\n  year={2026},\n  volume={25},\n  number={12},\n  pages={5427-5431},\n  doi={10.1109/LAWP.2026.3743501}}",
         "keywords": [
           "Beam-focusing",
           "Near field",
