@@ -186,26 +186,6 @@
   },
   "international_conferences": [
     {
-      "number": 9,
-      "authors": "Y.-S. Lee, T. Yoon, S. Nam, and J. Oh",
-      "title": "Minimizing and Placing Receive Chains for Near-Field Array Channel Reconstruction Under Prescribed Phase and Magnitude Tolerances",
-      "venue": "2027 IEEE MTT-S Radio Frequency Systems and Applications Symposium (IMS RFSA 2027)",
-      "details": "San Antonio, TX, USA, May 23–28, 2027",
-      "highlight_author": "Y.-S. Lee",
-      "tags": [
-        "1st Author"
-      ],
-      "notes": [
-        {
-          "label": "Accepted",
-          "kind": "info",
-          "icon": ""
-        }
-      ],
-      "doi": "",
-      "bibtex": ""
-    },
-    {
       "number": 8,
       "authors": "Y.-S. Lee, T. Yoon, S. Nam, and J. Oh",
       "title": "DC-to-DC Efficiency Maximization in Wireless Power Transfer with PA and Rectifier Nonlinearities via Semidefinite Relaxation",

@@ -4,7 +4,7 @@
 
 Site: https://korbean-0311.github.io/
 
-Pages: Home (https://korbean-0311.github.io/) · Academics — one long page with Education, Publications, Awards & Honors, Research, Academic Service, Selected Coursework (https://korbean-0311.github.io/academics.html) · CV (https://korbean-0311.github.io/cv.html; PDF, updated 2026.12.19: https://korbean-0311.github.io/assets/Young-Seok_Lee_CV.pdf) · Contact (https://korbean-0311.github.io/contact.html)
+Pages: Home (https://korbean-0311.github.io/) · Academics — one long page with Education, Publications, Awards & Honors, Research, Academic Service, Selected Coursework (https://korbean-0311.github.io/academics.html) · CV (https://korbean-0311.github.io/cv.html; PDF, updated 2026.12.26: https://korbean-0311.github.io/assets/Young-Seok_Lee_CV.pdf) · Contact (https://korbean-0311.github.io/contact.html)
 
 ## About me
 
@@ -223,13 +223,6 @@ My research interests span RF and electromagnetic systems, with current topics i
     ```
 
 ### International Conferences
-
-- **[9] Minimizing and Placing Receive Chains for Near-Field Array Channel Reconstruction Under Prescribed Phase and Magnitude Tolerances**
-  - Authors: Y.-S. Lee, T. Yoon, S. Nam, and J. Oh
-  - Venue: 2027 IEEE MTT-S Radio Frequency Systems and Applications Symposium (IMS RFSA 2027)
-  - Details: San Antonio, TX, USA, May 23–28, 2027
-  - Tags: 1st Author
-  - Notes: Accepted
 
 - **[8] DC-to-DC Efficiency Maximization in Wireless Power Transfer with PA and Rectifier Nonlinearities via Semidefinite Relaxation**
   - Authors: Y.-S. Lee, T. Yoon, S. Nam, and J. Oh
@@ -614,4 +607,4 @@ Profiles linked from the figure:
 _Email omitted; please reach out via LinkedIn or the lab homepage._
 
 ---
-_Generated automatically from data/*.json and the site's pages on 2026-12-19._
+_Generated automatically from data/*.json and the site's pages on 2026-12-26._

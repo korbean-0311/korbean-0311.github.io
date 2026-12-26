@@ -20,7 +20,7 @@ The site has 4 pages. "Academics" is ONE long page that holds the whole academic
   - [Research](https://korbean-0311.github.io/academics.html#research): Research projects with organizations, periods, and summaries (Graduate Student; Undergraduate Student Intern)
   - [Academic Service](https://korbean-0311.github.io/academics.html#academic-service): Journal Reviewer and Teaching Assistant (SNU)
   - [Selected Coursework](https://korbean-0311.github.io/academics.html#coursework): Graduate and Undergraduate courses
-- [CV](https://korbean-0311.github.io/cv.html): The full curriculum vitae as a PDF, updated 2026.12.19: https://korbean-0311.github.io/assets/Young-Seok_Lee_CV.pdf
+- [CV](https://korbean-0311.github.io/cv.html): The full curriculum vitae as a PDF, updated 2026.12.26: https://korbean-0311.github.io/assets/Young-Seok_Lee_CV.pdf
 - [Contact](https://korbean-0311.github.io/contact.html): Lab, LinkedIn, and Location
 
 (The former per-section URLs — education.html, publications.html, awards.html, research.html, others.html — redirect to the matching anchor on academics.html.)
