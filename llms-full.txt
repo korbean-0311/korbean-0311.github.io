@@ -58,13 +58,13 @@ My research interests span RF and electromagnetic systems, with current topics i
 ### International Journals — Published
 
 - **[8] Virtual-Beacon Depth Refocusing for Improved Received-Power Uniformity in Near-Field Time-Reversal Wireless Power Transfer**
-  - Authors: Y.-S. Lee(=), S. Kim(=), T. Yoon, S. Nam*, and J. Oh*
+  - Authors: Y.-S. Lee(=), S. Kim(=), T. Yoon, S. Nam, and J. Oh*
   - Venue: IEEE Antennas and Wireless Propagation Letters (AWPL)
   - Details: vol. 25, no. 12, pp. 5427–5431, Dec. 2026
   - DOI: https://doi.org/10.1109/LAWP.2026.3743501
   - Tags: 1st Author
   - Keywords: Beam-focusing, Near field, Time reversal
-  - Abstract: This letter proposes a virtual-beacon-based depth refocusing technique that improves the received-power uniformity of near-field time-reversal (TR) wireless power transfer (WPT). For an array receiver (RXA), conventional TR focuses the field back onto the beacon, and the resulting high non-uniformity, which especially worsens for larger arrays, keeps the array rectifiers from operating efficiently and limits the received DC power. Inspired by an optical lens, the proposed method adjusts a single coefficient β to refocus the beam toward a ‘virtual beacon’ in depth, spreading the incident power more uniformly over the RXA. Since the refocusing acts directly on the measured single-beacon phase surface, it requires no RXA localization and retains the real-time, low-complexity phase processing of TR. In a 5.64 GHz scenario, simulations and measurements confirm a substantial uniformity improvement, raising the received DC power by up to 158%. A feasible feedback-based closed-loop search for real-time implementation is further proposed.
+  - Abstract: This letter proposes a virtual-beacon-based depth-refocusing technique that improves the received-power uniformity of near-field time-reversal (TR) wireless power transfer. For a receiver array (RXA), conventional TR focuses the field back onto the beacon, and the resulting high nonuniformity, which especially worsens for larger arrays, keeps the array rectifiers from operating efficiently and limits the received DC power. Inspired by an optical lens, the proposed method adjusts a single coefficient β to refocus the beam toward a “virtual beacon” in depth, spreading the incident power more uniformly over the RXA. Since the refocusing acts directly on the measured single-beacon phase surface, it requires no RXA localization and retains the real-time, low-complexity phase processing of TR. In a 5.64 GHz scenario, simulations and measurements confirm a substantial uniformity improvement, raising the received DC power by up to 158%. A feasible feedback-based closed-loop search for real-time implementation is further proposed.
   - BibTeX:
     ```bibtex
     @ARTICLE{11737514,
