@@ -11,8 +11,8 @@
  * Decided with the site owner, 2026-12-19: publications (journals,
  * international and domestic conferences), awards (five groups),
  * scholarships, reviewer activities, patents, teaching and coursework come from the site
- * data; prize amounts and author roles are kept in the data but shown only in
- * the CV; "Republic of Korea"; corresponding (*) and co-first (=) marks as on
+ * data; author roles are kept in the data but shown only in the CV (prize
+ * amounts are on the site too since 2026-12-27); "Republic of Korea"; corresponding (*) and co-first (=) marks as on
  * the site.
  */
 

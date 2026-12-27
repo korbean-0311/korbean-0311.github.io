@@ -90,6 +90,10 @@ for (const h of computeHighlights(pubs, json('awards.json'))) {
   expect(full.includes(`- ${h.label}: ${h.value} (`), 'llms-full.txt', `highlight differs: ${h.label} ${h.value}`);
   expect(home.includes(`<span class="highlight__value">${h.value}</span>`), 'index.html', `highlight differs: ${h.label} ${h.value}`);
 }
+for (const it of json('awards.json').awards.flatMap(g => g.items || []).filter(it => it.amount)) {
+  expect(full.includes(it.amount), 'llms-full.txt', `prize amount missing: ${it.amount} (${it.title})`);
+  expect(acad.includes(it.amount), 'academics.html', `prize amount missing: ${it.amount} (${it.title})`);
+}
 for (const n of json('news.json').news || []) expect(full.includes(n.date), 'llms-full.txt', `news item missing: ${n.date}`);
 if (fs.existsSync(path.join(ROOT, 'data', 'press.json'))) {
   for (const p of json('press.json').press || []) expect(full.includes(p.title), 'llms-full.txt', `press item missing: "${p.title.slice(0, 50)}"`);

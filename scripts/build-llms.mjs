@@ -208,7 +208,8 @@ function formatPatent(p) {
 
 function formatAward(a) {
   let line = `- ${a.title || ''}`;
-  if (a.highlight) line += ` (${a.highlight})`;
+  const inParens = [a.highlight, a.amount].filter(Boolean).join(', ');
+  if (inParens)    line += ` (${inParens})`;
   if (a.venue)     line += ` — ${a.venue}`;
   if (a.date)      line += `, ${a.date}`;
   if (Array.isArray(a.tags) && a.tags.length) line += `  [${a.tags.join(', ')}]`;
@@ -246,7 +247,7 @@ function newsKind(n) {
 
 // The key figures in the home page's grid.
 function buildHighlights(pubs, awards) {
-  return ['## Highlights\n', ...computeHighlights(pubs, awards).map(h => `- ${h.label}: ${h.value} (${h.note}${h.extra})`), ''].join('\n');
+  return ['## Highlights\n', ...computeHighlights(pubs, awards).map(h => `- ${h.label}: ${h.value} (${[h.note, h.extra].filter(Boolean).join(' · ')})`), ''].join('\n');
 }
 
 function buildNews(newsData, T) {

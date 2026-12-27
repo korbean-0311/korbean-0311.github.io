@@ -779,7 +779,9 @@ function pubAwardItemHTML(a) {
   // with the venue and date on a quieter second line — same top/sub rhythm
   // as the home-page press cards.
   const title = a.title ? `<strong class="award-name">${esc(a.title)}</strong>` : '';
-  const hl = a.highlight ? ` <em class="award-highlight">(${esc(a.highlight)})</em>` : '';
+  // Prize amounts are shown as in the CV (owner, 2026-12-27).
+  const inParens = [a.highlight, a.amount].filter(Boolean).join(', ');
+  const hl = inParens ? ` <em class="award-highlight">(${esc(inParens)})</em>` : '';
   // "Co-author" is a data-only marker (not shown as a badge). Every other
   // tag (e.g. "1st Author") still renders as a visible badge.
   const tags = (a.tags || []).filter(t => t !== 'Co-author')
@@ -1032,7 +1034,7 @@ function renderHighlights() {
   const cards = computeHighlights(readJSON('publications.json'), readJSON('awards.json')).map(h => `          <li><a class="highlight" href="${esc(h.href)}">
             <span class="highlight__value">${esc(h.value)}</span>
             <span class="highlight__label">${esc(h.label)}</span>
-            <span class="highlight__note">${esc(h.note)}${h.extra ? `<span class="highlight__extra">${esc(h.extra)}</span>` : ''}</span>
+            <span class="highlight__note">${esc(h.note)}${h.extra ? `<span class="highlight__sep"> · </span><span class="highlight__extra">${esc(h.extra)}</span>` : ''}</span>
             <span class="highlight__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a></li>`).join('\n');
   return `        <ul class="highlights">

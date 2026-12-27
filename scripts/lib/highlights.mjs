@@ -30,7 +30,7 @@ function toUSD(it) {
   throw new Error(`highlights: "${it.title}" (${it.venue}) has amount "${it.amount}" but no amount_usd in data/awards.json`);
 }
 
-/** `extra` continues the note where there is room for it (hidden on phones).
+/** `extra` continues the note (on a line of its own on phones).
  *  @returns {{value: string, label: string, note: string, extra: string, href: string}[]} */
 export function computeHighlights(pubs, awardsData) {
   const groups = awardsData?.awards || [];
@@ -46,7 +46,7 @@ export function computeHighlights(pubs, awardsData) {
       href: 'academics.html?tab=international_journals#publications' },
     { value: String(best.length), label: 'Best Paper Awards', note: '1st author', extra: '',
       href: 'academics.html#awards' },
-    { value: String(intl.length + dom.length), label: 'Conference Papers', note: '1st author', extra: ` · ${intl.length} int’l, ${dom.length} domestic`,
+    { value: String(intl.length + dom.length), label: 'Conference Papers', note: '1st author', extra: `${intl.length} int’l, ${dom.length} domestic`,
       href: 'academics.html?tab=international_conferences#publications' },
     { value: `$${(Math.floor(total / 100) / 10).toFixed(1)}K+`, label: 'Prizes & Grants', note: 'total in USD', extra: '',
       href: 'academics.html#awards' },

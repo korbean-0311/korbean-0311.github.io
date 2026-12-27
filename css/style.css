@@ -1268,7 +1268,8 @@ html[data-js] .tab-panel.is-active { display: block; }
   .highlight__value { font-size: 1.6rem; }
   .highlight__label { font-size: 0.84rem; letter-spacing: -0.01em; }
   .highlight__note  { font-size: 0.75rem; }
-  .highlight__extra { display: none; }
+  .highlight__sep { display: none; }
+  .highlight__extra { display: block; }
   .highlight__go { top: 12px; right: 11px; width: 26px; height: 26px; }
   .highlight__go svg { width: 14px; height: 14px; }
 }
