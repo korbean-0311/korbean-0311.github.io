@@ -1153,7 +1153,8 @@ function main() {
 // loaded the site keeps the old stylesheet across a redeploy. Each page
 // references css/style.css and the scripts with ?v=<content hash>, which
 // changes exactly when the file does (idempotent otherwise).
-const STAMPED_ASSETS = ['css/style.css', 'js/main.js', 'js/publications.js'];
+// The icons are stamped too: browsers keep a favicon for a long time otherwise.
+const STAMPED_ASSETS = ['css/style.css', 'js/main.js', 'js/publications.js', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png'];
 function assetHash(rel) {
   const file = path.join(ROOT, rel);
   if (!fs.existsSync(file)) return null;

@@ -1,7 +1,7 @@
 {
   "name": "Y.-S. Lee · Resume",
   "short_name": "Y.-S. Lee",
-  "description": "Young-Seok Lee — ECE Ph.D. Candidate at Seoul National University. RF wireless power transfer, phased arrays, and indoor localization.",
+  "description": "Young-Seok Lee — ECE Ph.D. Candidate at Seoul National University. RF near-field beam focusing, wireless power transfer, and 6G communications.",
   "icons": [
     { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
